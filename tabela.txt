@@ -1,0 +1,131 @@
+!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Tabela Periódica Comentada</title>
+    
+    <style>
+        /* --- CSS: Define a aparência e o layout --- */
+        
+        body {
+            background-color: #0f172a; /* Cor de fundo escura (Slate 900) */
+            color: #f8fafc;            /* Cor do texto clara */
+            font-family: sans-serif;
+            display: flex;             /* Habilita o Flexbox para alinhar conteúdo */
+            flex-direction: column;    /* Alinha os itens (título, tabela) em coluna */
+            align-items: center;       /* Centraliza horizontalmente */
+            padding: 20px;
+        }
+
+        /* Configuração do Grid (Grade) da Tabela */
+        .tabela-periodica {
+            display: grid; 
+            /* Criamos 18 colunas de tamanho igual (1fr cada) */
+            grid-template-columns: repeat(18, 1fr); 
+            /* Criamos 7 linhas com altura de 80px */
+            grid-template-rows: repeat(7, 80px); 
+            gap: 5px;                  /* Espaço entre as células */
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        /* Estilo de cada quadrado (elemento) */
+        .elemento {
+            /* O posicionamento é feito via variáveis --col e --row no HTML */
+            grid-column: var(--col);
+            grid-row: var(--row);
+            
+            background: #1e293b;
+            border: 1px solid #334155;
+            display: flex;
+            flex-direction: column;    /* Coloca o número sobre o símbolo */
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;          /* Suaviza a animação de hover */
+        }
+
+        /* Efeito ao passar o mouse */
+        .elemento:hover {
+            transform: scale(1.2);     /* Aumenta o tamanho em 20% */
+            z-index: 10;               /* Garante que fique acima dos outros */
+            border-color: #38bdf8;     /* Muda a cor da borda */
+        }
+
+        .simbolo { 
+            font-size: 1.5rem; 
+            font-weight: bold; 
+        }
+
+        .numero { 
+            font-size: 0.7rem; 
+            color: #94a3b8; 
+        }
+
+        /* Estilização do painel onde as informações aparecem */
+        #detalhes {
+            margin-top: 30px;
+            padding: 15px;
+            border: 2px solid #38bdf8;
+            border-radius: 8px;
+            min-width: 300px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Tabela Periódica Interativa</h1>
+
+    <div class="tabela-periodica">
+        <div class="elemento" style="--col: 1; --row: 1;" 
+             data-nome="Hidrogênio" data-massa="1.008">
+            <span class="numero">1</span>
+            <span class="simbolo">H</span>
+        </div>
+
+        <div class="elemento" style="--col: 18; --row: 1;" 
+             data-nome="Hélio" data-massa="4.002">
+            <span class="numero">2</span>
+            <span class="simbolo">He</span>
+        </div>
+
+        <div class="elemento" style="--col: 8; --row: 4;" 
+             data-nome="Ferro" data-massa="55.845">
+            <span class="numero">26</span>
+            <span class="simbolo">Fe</span>
+        </div>
+    </div>
+
+    <div id="detalhes">Passe o mouse sobre um elemento</div>
+
+    <script>
+        /* --- JavaScript: Controla a interatividade --- */
+
+        // 1. Selecionamos todos os elementos químicos da página
+        const blocos = document.querySelectorAll('.elemento');
+        
+        // 2. Selecionamos a caixa onde o texto vai aparecer
+        const caixaInfo = document.getElementById('detalhes');
+
+        // 3. Para cada elemento, adicionamos uma "escuta" de evento
+        blocos.forEach(item => {
+            
+            // Quando o mouse ENTRA no quadrado
+            item.addEventListener('mouseenter', () => {
+                // Pegamos os valores que guardamos nos atributos 'data-'
+                const nome = item.getAttribute('data-nome');
+                const massa = item.getAttribute('data-massa');
+                
+                // Atualizamos o texto da caixa de detalhes
+                caixaInfo.innerHTML = `<strong>${nome}</strong> - Massa: ${massa}`;
+            });
+
+            // Quando o mouse SAI do quadrado
+            item.addEventListener('mouseleave', () => {
+                caixaInfo.innerText = "Passe o mouse sobre um elemento";
+            });
+        });
+    </script>
+</body>
+</html>
